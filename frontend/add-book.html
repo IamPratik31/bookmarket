@@ -1,0 +1,19 @@
+<input id="name" placeholder="Book Name">
+<input id="price" placeholder="Price">
+
+<button onclick="addBook()">Add</button>
+
+<script>
+async function addBook() {
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+
+  const res = await fetch("http://localhost:5000/add-book", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ name, price })
+  });
+
+  alert(await res.text());
+}
+</script>
